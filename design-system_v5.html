@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Design system — Tucson Classic Motor Co.</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/emblem-ink.svg">
+<link rel="stylesheet" href="css/fonts-v5.css">
+<link rel="stylesheet" href="css/v5.css">
+<link rel="stylesheet" href="css/v5-inv.css">
+<style>
+  /* the page's own layout only; every component below uses the site's stylesheets as they are */
+  .ds{padding:var(--s6) var(--pad) var(--sec);max-width:1500px}
+  .ds h1{font:600 calc(var(--t-l) * .8)/1 var(--disp);letter-spacing:-.01em}
+  .ds__lead{max-width:62ch;color:var(--ink-2);margin-top:var(--s3)}
+  .ds__sec{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--ink)}
+  .ds__sec>h2{font:600 calc(var(--t-m) * .8)/1.05 var(--disp);margin-bottom:var(--s2)}
+  .ds__sec>p{max-width:66ch;color:var(--ink-2);margin-bottom:var(--s4)}
+  .ds__k{display:block;margin:var(--s4) 0 var(--s2);color:var(--ink-2)}
+  .ds code{font:500 14px/1.4 ui-monospace,Menlo,monospace;color:var(--ink)}
+  .ds__sws{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s2)}
+  .ds__sw{display:grid;gap:4px;padding:var(--s2);background:#fff;border:1px solid var(--rule);font-size:15px}
+  .ds__chip{height:72px;border:1px solid var(--rule);margin-bottom:8px}
+  .ds__sw span{color:var(--ink-2)}
+  .ds__c{font-weight:600;color:var(--ink)!important}
+  .ds table{width:100%;border-collapse:collapse;font-size:15px}
+  .ds th,.ds td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  .ds th{font:600 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .ds__row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+  .ds__night{background:var(--night);color:var(--on-night);padding:var(--s4)}
+  .ds__logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s2)}
+  .ds__logos figure{margin:0;display:grid;gap:10px}
+  .ds__logos .ds__box{display:grid;place-items:center;min-height:180px;padding:var(--s3);border:1px solid var(--rule);background:var(--paper)}
+  .ds__logos .ds__box--night{background:var(--night);border-color:var(--night)}
+  .ds__logos img{max-height:120px;width:auto}
+  .ds__cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,360px));gap:clamp(28px,2.4vw,36px)}
+  .ds__cards .car{display:flex}
+  .ds__w{max-width:760px}
+  .ds__space{display:grid;gap:8px}
+  .ds__space div{display:grid;grid-template-columns:110px 70px 1fr;align-items:center;gap:var(--s2);font-size:15px}
+  .ds__space i{display:block;height:14px;background:var(--act)}
+  .ds .pick{display:inline-flex}
+  .ds .fp__next{padding:0;max-width:1100px}
+  @media (max-width:599px){ .ds table{font-size:14px} }
+</style>
+</head>
+<body class="sub">
+<main class="ds">
+  <p class="mono" style="color:var(--ink-2)">Reference · not linked from the site</p>
+  <h1>Design system</h1>
+  <p class="ds__lead">Tucson Classic Motor Co., v5 (4 December 2026). Light theme. Every block on this page is drawn with the site’s own <code>css/v5.css</code> and <code>css/v5-inv.css</code>, from the pages’ own markup. Sizes were measured on the built pages at 1440 and 390.</p>
+
+  <section class="ds__sec"><h2>Principles</h2>
+    <ul class="ds__lead" style="margin-top:0;padding-left:1.1em;display:grid;gap:8px">
+      <li>The place first: the client’s own photographs, never extended or regraded. Only crops; on narrower screens a frame loses its right side, never the sign or the front of the car.</li>
+      <li>A light paper ground with one night chapter (Sell). One action colour, green, for buttons only.</li>
+      <li>The live site’s own faces: Montserrat for titles and labels, Mulish for reading.</li>
+      <li>The client’s lettering is the mark; his emblem shows over the homepage photo only.</li>
+      <li>Hairlines, not boxes. Fields are white boxes on paper; everything else is ruled.</li>
+    </ul>
+  </section>
+
+  <section class="ds__sec"><h2>Colour</h2><p>Tokens live in <code>:root</code> at the top of <code>css/v5.css</code>. Contrast is measured on the colours as used.</p>
+    <ul class="ds__sws"><li class="ds__sw"><span class="ds__chip" style="background:#ECEDEB"></span><code>--paper</code><b>#ECEDEB</b><span>Page ground (the concrete apron of the hero frame)</span><span class="ds__c">ink 16.1:1</span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#DFE0DD"></span><code>--paper-2</code><b>#DFE0DD</b><span>Shaded ground: reviews, photo wells</span><span class="ds__c"></span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#101316"></span><code>--ink</code><b>#101316</b><span>Text, dark buttons, rules that close a block</span><span class="ds__c">16.1:1 on paper</span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#4E545A"></span><code>--ink-2</code><b>#4E545A</b><span>Secondary text, labels</span><span class="ds__c">6.6:1 on paper</span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#C3C6C3"></span><code>--rule</code><b>#C3C6C3</b><span>Hairlines only, never text</span><span class="ds__c"></span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#0E1114"></span><code>--night</code><b>#0E1114</b><span>Night ground: the Sell chapter, hero copy panel on tablets</span><span class="ds__c"></span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#F2F3F1"></span><code>--on-night</code><b>#F2F3F1</b><span>Text on night</span><span class="ds__c">17.6:1 on night</span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#B9BEC2"></span><code>--on-night-2</code><b>#B9BEC2</b><span>Secondary text on night</span><span class="ds__c">10.1:1 on night</span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#3D6646"></span><code>--act</code><b>#3D6646</b><span>The one action colour: buttons only</span><span class="ds__c">white 6.2:1</span></li>
+<li class="ds__sw"><span class="ds__chip" style="background:#4C7A55"></span><code>--act-hover</code><b>#4C7A55</b><span>Action hover</span><span class="ds__c"></span></li></ul>
+  </section>
+
+  <section class="ds__sec"><h2>Type</h2><p>Two families, self-hosted (<code>css/fonts-v5.css</code>, latin, OFL): Montserrat (variable 500–700, plus 600 italic) and Mulish (variable 400–700, plus 400 italic). Size / line height in px.</p>
+    <div style="overflow-x:auto"><table><thead><tr><th>Role</th><th>Class</th><th>Face</th><th>1440</th><th>390</th></tr></thead><tbody><tr><td>Hero title</td><td><code>.cover__h</code></td><td>Montserrat 600</td><td>45/47</td><td>33/35</td></tr>
+<tr><td>Hero lines</td><td><code>.cover__t</code></td><td>Montserrat 600</td><td>17/26</td><td>16/25</td></tr>
+<tr><td>Section title</td><td><code>.disp--l</code></td><td>Montserrat 600</td><td>53/52</td><td>29/28</td></tr>
+<tr><td>Page title (inner pages)</td><td><code>.srp__h</code></td><td>Montserrat 600</td><td>66/65</td><td>36/35</td></tr>
+<tr><td>Sell title</td><td><code>.sell__h</code></td><td>Montserrat 600</td><td>60/56</td><td>38/35</td></tr>
+<tr><td>Sub-title</td><td><code>.disp--m</code></td><td>Montserrat 600</td><td>35/36</td><td>22/23</td></tr>
+<tr><td>Anchor numeral</td><td><code>.plate__num</code></td><td>Montserrat 600</td><td>65/58</td><td>45/40</td></tr>
+<tr><td>Card title</td><td><code>.car__n</code></td><td>Montserrat 600</td><td>25–26/28</td><td>22–24/25</td></tr>
+<tr><td>VDP title / price</td><td><code>.rec__h / .rec__price b</code></td><td>Montserrat 600</td><td>30/31 · 36/36</td><td>24/25 · 27/27</td></tr>
+<tr><td>Lender / ledger name</td><td><code>.fp__h / .ledger__h</code></td><td>Montserrat 600</td><td>36/38 · 32/34</td><td>27/28 · 24/25</td></tr>
+<tr><td>Form group title</td><td><code>.sl__lg</code></td><td>Montserrat 600</td><td>26/29</td><td>22/24</td></tr>
+<tr><td>Review quote</td><td><code>.rq__q</code></td><td>Montserrat 500</td><td>22/30</td><td>19/26</td></tr>
+<tr><td>Footer word</td><td><code>.ft__word</code></td><td>Montserrat 600</td><td>145/125</td><td>39/34</td></tr>
+<tr><td>Label (tracked caps)</td><td><code>.mono</code></td><td>Montserrat 600, .08em</td><td>14/20</td><td>14/20</td></tr>
+<tr><td>Field label</td><td><code>.fld .mono</code></td><td>Montserrat 600</td><td>12/17</td><td>12/17</td></tr>
+<tr><td>Lead</td><td><code>.srp__lead / .about__p</code></td><td>Mulish 400</td><td>18–20/28–32</td><td>17–18/26–29</td></tr>
+<tr><td>Body / write-up</td><td><code>body, .story__body p</code></td><td>Mulish 400</td><td>16–19/26–30</td><td>16–17/26–28</td></tr>
+<tr><td>Field text</td><td><code>.fld input</code></td><td>Mulish 500</td><td>17/22</td><td>17/22</td></tr>
+<tr><td>Button</td><td><code>.btn</code></td><td>Mulish 500</td><td>15</td><td>15</td></tr>
+<tr><td>Nav</td><td><code>.hd__nav a</code></td><td>Mulish 500</td><td>16</td><td>menu</td></tr></tbody></table></div>
+  </section>
+
+  <section class="ds__sec"><h2>Space &amp; layout</h2><p>Side padding <code>--pad: clamp(28px, 7.6vw, 148px)</code> is the one vertical every block aligns to. Section rhythm <code>--sec: clamp(88px, 10vw, 160px)</code>. Header <code>--hd</code> 80px, 68px under 900.</p>
+    <div class="ds__space">
+      <div><code>--s1</code><span>8</span><i style="width:8px"></i></div><div><code>--s2</code><span>16</span><i style="width:16px"></i></div>
+      <div><code>--s3</code><span>24</span><i style="width:24px"></i></div><div><code>--s4</code><span>32</span><i style="width:32px"></i></div>
+      <div><code>--s5</code><span>48</span><i style="width:48px"></i></div><div><code>--s6</code><span>72</span><i style="width:72px"></i></div>
+      <div><code>--s7</code><span>120</span><i style="width:120px"></i></div><div><code>--s8</code><span>180</span><i style="width:180px"></i></div>
+    </div>
+    <span class="mono ds__k">Breakpoints</span>
+    <p style="color:var(--ink-2);max-width:70ch"><b>1181+</b> desktop · <b>900–1180</b> small laptop / landscape tablet (homepage hero copy drops under the photo; SRP two across) · <b>≤899</b> tablet and phone (menu button, phone hero full screen, single columns) · small fixes at 1279, 1023, 599, 429, 374. Wide: 1700 (SRP three across). Short screens: 820px height (VDP record card).</p>
+  </section>
+
+  <section class="ds__sec"><h2>Logo</h2><p>Rebuilt from the client’s vector PDFs as one-colour masked vectors (the cuts show the ground). Never scale a logo image up with <code>transform</code> or run it through a CSS filter: that rasterises it small and blurs it.</p>
+    <div class="ds__logos">
+      <figure><div class="ds__box"><img src="assets/img/wordmark-ink.svg" alt="Tucson Classic Motor Co. lettering, ink"></div><figcaption><code>wordmark-ink.svg</code> — header on paper</figcaption></figure>
+      <figure><div class="ds__box ds__box--night"><img src="assets/img/wordmark-white.svg" alt="Tucson Classic Motor Co. lettering, white"></div><figcaption><code>wordmark-white.svg</code> — on photographs / night</figcaption></figure>
+      <figure><div class="ds__box ds__box--night"><img src="assets/img/emblem-white.svg" alt="Tucson Classic Motor Co. emblem"></div><figcaption><code>emblem-white.svg</code> — over the homepage hero</figcaption></figure>
+      <figure><div class="ds__box"><img src="assets/img/emblem-ink.svg" alt="Tucson Classic Motor Co. emblem, ink"></div><figcaption><code>emblem-ink.svg</code> — favicon</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="ds__sec"><h2>Buttons</h2><p><code>.btn</code> + one modifier. Green (<code>.btn--act</code>) only for the primary action of a view.</p>
+    <div class="ds__row"><a class="btn btn--act" href="#">See Our Current Inventory</a><a class="btn btn--ink" href="#">Apply</a><code>.btn--act</code><code>.btn--ink</code></div>
+    <div class="ds__night" style="margin-top:var(--s3)"><div class="ds__row"><a class="btn btn--act" href="#">Tell us about your car</a><a class="btn btn--black" href="#">Sell your car</a><code style="color:var(--on-night)">.btn--black (on night)</code></div></div>
+  </section>
+
+  <section class="ds__sec"><h2>Car card</h2><p><code>.car</code> — the whole card is one link (<code>.car__t::after</code>); the photo turns through cover + 3 with arrows (<code>js/v5-card.js</code>). Sold cards carry <code>data-status="sold"</code>: the stamp, a greyscale photo, no price.</p>
+    <ul class="ds__cards"><li class="car" data-card data-st="car" data-era="pre" data-year="1932" data-price="59500" data-pb="o50" data-n="1">
+        <div class="car__a">
+          <span class="car__img" data-gal><img class="car__f is-on" src="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-960.jpg" srcset="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-560.jpg 560w, assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-960.jpg 960w" sizes="(min-width:1180px) 30vw, (min-width:900px) 34vw, 92vw" alt="1932 Ford Blown 3-window coupe, original Henry steel" loading="eager" width="960" height="640"><img class="car__f" data-src="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f1-960.jpg" data-srcset="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f1-560.jpg 560w, assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f1-960.jpg 960w" sizes="(min-width:1180px) 30vw, (min-width:900px) 34vw, 92vw" alt="" width="960" height="640"><img class="car__f" data-src="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f2-960.jpg" data-srcset="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f2-560.jpg 560w, assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f2-960.jpg 960w" sizes="(min-width:1180px) 30vw, (min-width:900px) 34vw, 92vw" alt="" width="960" height="640"><img class="car__f" data-src="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f3-960.jpg" data-srcset="assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f3-560.jpg 560w, assets/img/inv/1932-ford-blown-original-henry-steel-3-window-coupe-f3-960.jpg 960w" sizes="(min-width:1180px) 30vw, (min-width:900px) 34vw, 92vw" alt="" width="960" height="640"><button type="button" class="arrow car__arr car__arr--p" data-gal-prev aria-label="Previous photo"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></svg></button><button type="button" class="arrow car__arr car__arr--n" data-gal-next aria-label="Next photo"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button><span class="car__vid mono"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L13 8z"/></svg>Video</span><span class="car__ct mono" aria-hidden="true"><b data-gal-cur>1</b>/4</span></span>
+          <a class="car__t" href="vehicle_v5_1932-ford-blown-original-henry-steel-3-window-coupe.html">
+            <span class="car__meta mono"><span>1932</span><span>Ford</span></span>
+            <span class="car__n">Blown 3-window coupe, original Henry steel</span>
+            <span class="car__desc">1932 Ford 3 window coupe. Original Hotrod and real Henry Ford Steel body. We don’t have early history on the car but its been a Hot Rod for a very long time. The last owners had the car for over 25 years. The last cosmetic work was performed in the 1970’s when it was…</span>
+            <span class="car__row"><span class="mono">Price</span><b class="car__price">$59,500</b><span class="car__go">View <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></span></span>
+          </a>
+        </div>
+      </li><li class="car" data-status="sold" data-card data-n="0" data-year="2005" data-make="cadillac" data-q="2005 cadillac xlr with 32k miles cadillac car">
+        <div class="car__a">
+          <span class="car__img"><img class="car__f is-on" src="https://tucsonclassics.com/wp-content/uploads/2026/10/IMG_6646-scaled.jpg" alt="2005 Cadillac XLR with 32k Miles" loading="lazy" decoding="async" width="768" height="512"><span class="car__stamp" aria-hidden="true">Sold</span></span>
+          <a class="car__t" href="https://tucsonclassics.com/inventory/2005-cadillac-xlr-with-32k-miles/" target="_blank" rel="noopener">
+            <span class="car__meta mono"><span>2005</span><span>Cadillac</span></span>
+            <span class="car__n">Cadillac XLR with 32k Miles</span>
+            <span class="car__row"><span></span><span></span><span class="car__go">Details <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></span></span>
+          </a>
+        </div>
+      </li></ul>
+  </section>
+
+  <section class="ds__sec"><h2>Forms</h2><p><code>.fld</code> white box with a tracked label; <code>.seg2</code> instead of a native dropdown for two or three choices; <code>.pick</code> sort (the native select is replaced by a list drawn on the box’s own edges); <code>.drop</code> photographs, up to 10.</p>
+    <div class="ds__w"><div class="sl__f">
+  <label class="fld"><span class="mono">Make <span class="req" aria-hidden="true">*</span></span><input name="ds1" type="text" value="Ford"></label>
+  <label class="fld"><span class="mono">Asking price <span class="req" aria-hidden="true">*</span></span><input name="ds2" type="text" placeholder="$"></label>
+  <fieldset class="fld fld--wide fld--seg"><legend class="mono">Transmission</legend><div class="seg2"><label><input type="radio" name="dst" checked><span>Manual</span></label><label><input type="radio" name="dst"><span>Automatic</span></label></div></fieldset>
+  <label class="fld fld--wide fld--area"><span class="mono">Brief description</span><textarea rows="3" placeholder="History, condition, work done"></textarea></label>
+</div></div>
+    <span class="mono ds__k">Sort</span><div class="pick"><span class="mono">Sort</span><select aria-label="Sort"><option>Recently sold</option><option>Newest first</option><option>Oldest first</option><option>Make A–Z</option></select></div>
+    <span class="mono ds__k">Photographs</span><div class="ds__w"><div class="drop" data-drop data-drop-max="10">
+            <label class="drop__zone" for="sl-photos">
+              <svg class="drop__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
+              <span class="drop__t">Drop photographs here, or <u>choose files</u></span>
+              <span class="drop__s">Up to 10 · jpg, png, heic, webp</span>
+            </label>
+            <input class="drop__in" id="sl-photos" name="photos" type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" multiple>
+            <p class="drop__note" data-drop-note aria-live="polite"></p>
+            <ul class="drop__list" data-drop-list></ul>
+          </div></div>
+  </section>
+
+  <section class="ds__sec"><h2>Records</h2><p>Facts are ruled rows, never boxes.</p>
+    <span class="mono ds__k">Plate (<code>.plate</code>, About)</span><div class="ds__w"><dl class="plate" data-stagger>
+        <div class="plate__anchor"><dt class="mono">Experience</dt><dd><b class="plate__num">35+</b> <span>years in the classic car industry</span></dd></div>
+        <div><dt class="mono">Showroom</dt><dd>2540 E. Grant Rd., Tucson — by appointment</dd></div>
+        <div><dt class="mono">Shipping</dt><dd>Worldwide, to your door</dd></div>
+      </dl></div>
+    <span class="mono ds__k">Ledger row (<code>.ledger__row</code>, homepage Financing)</span><ol class="ledger fin ds__w" style="display:block;min-height:0"><li class="ledger__row">
+        <span class="mono ledger__k">Collector cars</span>
+        <h3 class="ledger__h">Woodside Credit</h3>
+        <p class="ledger__p">Tucson Classic Motor Co. recommends Woodside Credit for financing options for your collector car. Contact Scott Steckel or apply online.</p>
+        <a class="btn btn--ink" href="https://www.woodsidecredit.com/apply/?dlr=33361" target="_blank" rel="noopener" aria-label="Apply with Woodside Credit (opens in a new tab)">Apply <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a>
+      </li></ol>
+    <span class="mono ds__k">Lender (<code>.fp__row</code>, Financing page)</span><ol class="fp__list ds__w"><li class="fp__row">
+        <span class="mono fp__k">Collector cars</span>
+        <h2 class="fp__h">Woodside Credit</h2>
+        <p class="fp__p">Tucson Classic Motor Co. recommends Woodside Credit for financing options for your collector car. Contact Scott Steckel or apply online.</p>
+        <p class="fp__go"><a class="btn btn--act" href="https://www.woodsidecredit.com/apply/?dlr=33361" target="_blank" rel="noopener" aria-label="Apply online with Woodside Credit (opens in a new tab)">Apply online <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10"/></svg></a><span class="mono fp__dom">woodsidecredit.com</span></p>
+      </li></ol>
+    <span class="mono ds__k">Next cards (<code>.fp__card</code>)</span><div class="fp__next" aria-label="Next">
+    <a class="fp__card" href="inventory_v5.html"><span class="mono">Find the car</span><span class="fp__ct">Current inventory <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></span></a>
+    <a class="fp__card" href="sell_v5.html"><span class="mono">Have one to sell or trade?</span><span class="fp__ct">Sell us your car <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></span></a>
+    <a class="fp__card" href="tel:+15203509332"><span class="mono">Questions about a car?</span><span class="fp__ct">520-350-9332 <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></span></a>
+  </div>
+  </section>
+
+  <section class="ds__sec"><h2>Steps on night</h2><p><code>.send</code> — the Sell chapter’s three steps (homepage). On the Sell page they are <code>.sl__steps</code> on paper.</p>
+    <div class="ds__night"><ol class="send" data-stagger>
+          <li class="send__t"><span class="send__n">01</span><span class="send__v">Your car</span><span class="send__d">Year, make and model, with a brief description.</span></li>
+          <li class="send__t"><span class="send__n">02</span><span class="send__v">Your price</span><span class="send__d">Tell us what you are asking for it.</span></li>
+          <li class="send__t"><span class="send__n">03</span><span class="send__v">Photographs</span><span class="send__d">Add up to ten images to the form.</span></li>
+        </ol></div>
+  </section>
+
+  <section class="ds__sec"><h2>Motion</h2>
+    <ul class="ds__lead" style="margin-top:0;padding-left:1.1em;display:grid;gap:8px">
+      <li>Lenis smooth scroll on every page; off under reduced motion.</li>
+      <li>Homepage (GSAP + ScrollTrigger): the hero title rises line by line; on desktop the hero, About and Sell hold while they read (pin), then leave; photos rise into place. The Sell steps light 01 → 03 during the hold. None of it on phones; under reduced motion the page is static and complete.</li>
+      <li>Cards: hover lifts the card and turns the photo with arrows; no opacity-gated reveals of body copy anywhere.</li>
+    </ul>
+  </section>
+</main>
+<script src="js/v5-inv.js" defer></script>
+<script src="js/v5-card.js" defer></script>
+</body>
+</html>

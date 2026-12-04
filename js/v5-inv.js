@@ -220,13 +220,108 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       const f = new FormData(form);
-      const who = [`${f.get('first') || ''} ${f.get('last') || ''}`.trim(), f.get('email'), f.get('phone'), f.get('when') ? `When: ${f.get('when')}` : ''].filter(Boolean).join('\n');
-      const body = `${f.get('message') || ''}\n\n${who}`.trim();
+      let body;
+      if (form.hasAttribute('data-mail-all')) {
+        // the sell form: every answer written out under its own label; photographs are listed by name (they are attached in the mail app)
+        const lines = [];
+        $$('fieldset.sl__g', form).forEach(g => {
+          const lg = (g.querySelector('legend')?.textContent || '').replace(/^\d+/, '').trim();
+          const rows = [];
+          $$('input, textarea', g).forEach(el => {
+            if (!el.name || el.name === 'consent') return;
+            if (el.type === 'radio' && !el.checked) return;
+            const label = (el.closest('.fld')?.querySelector('.mono') || { textContent: el.name }).textContent.replace('*', '').trim();
+            if (el.type === 'file') { if (el.files.length) rows.push(`Photographs: ${el.files.length} to attach (${[...el.files].map(x => x.name).join(', ')})`); return; }
+            if (el.value.trim()) rows.push(`${label}: ${el.value.trim()}`);
+          });
+          if (rows.length) lines.push(`${lg}\n${rows.join('\n')}`);
+        });
+        body = lines.join('\n\n');
+      } else {
+        const who = [`${f.get('first') || ''} ${f.get('last') || ''}`.trim(), f.get('email'), f.get('phone'), f.get('when') ? `When: ${f.get('when')}` : ''].filter(Boolean).join('\n');
+        body = `${f.get('message') || ''}\n\n${who}`.trim();
+      }
       location.href = `mailto:Info@TucsonClassics.com?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(body)}`;
       form.hidden = true; if (done) { done.hidden = false; done.scrollIntoView({ block: 'nearest' }); }
     });
   });
 
+  /* ---- Photographs on the sell form: drop or choose, up to N, thumbnails with remove; the file input keeps the real files ---- */
+  $$('[data-drop]').forEach(drop => {
+    const input = $('input[type=file]', drop), list = $('[data-drop-list]', drop), note = $('[data-drop-note]', drop);
+    const max = +drop.dataset.dropMax || 10;
+    let files = [];
+    const sync = () => {
+      try { const dt = new DataTransfer(); files.forEach(x => dt.items.add(x)); input.files = dt.files; } catch (e) {}
+      list.innerHTML = '';
+      files.forEach((x, i) => {
+        const li = document.createElement('li'), img = document.createElement('img'), b = document.createElement('button');
+        img.alt = x.name; img.src = URL.createObjectURL(x);
+        b.type = 'button'; b.className = 'drop__x'; b.setAttribute('aria-label', `Remove ${x.name}`);
+        b.innerHTML = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
+        b.addEventListener('click', () => { files.splice(i, 1); sync(); });
+        li.append(img, b); list.append(li);
+      });
+      note.textContent = files.length ? `${files.length} of ${max} photographs` : '';
+    };
+    const add = incoming => {
+      const imgs = [...incoming].filter(x => /^image\//.test(x.type) || /\.(heic|heif)$/i.test(x.name));
+      const room = max - files.length;
+      files = files.concat(imgs.slice(0, Math.max(0, room)));
+      sync();
+      if (imgs.length > room) note.textContent = `${files.length} of ${max} photographs — the first ${max} are kept`;
+    };
+    input.addEventListener('change', () => { const picked = [...input.files]; if (!picked.length) return; files = []; add(picked); });
+    ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+    ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('is-over'); }));
+    drop.addEventListener('drop', e => add(e.dataTransfer.files));
+  });
+  /* ---- Sold inventory: keyword search + sort, 24 at a time; state in the URL (?q=&sort=) ---- */
+  const sold = $('[data-sold]');
+  if (sold) {
+    const grid = $('[data-grid]', sold), cards = $$('[data-card]', grid), qIn = $('[data-sold-q]', sold), sortSel = $('[data-sold-sort]', sold);
+    const shownN = $('[data-shown-n]', sold), live = $('[data-live]', sold), more = $('[data-sold-more]', sold), empty = $('[data-sold-empty]', sold);
+    const STEP = 24;
+    let limit = STEP, t;
+    const u = new URLSearchParams(location.search);
+    if (u.get('q')) qIn.value = u.get('q');
+    if (u.get('sort') && [...sortSel.options].some(o => o.value === u.get('sort'))) sortSel.value = u.get('sort');
+    const pv = $('.pick__v', sold); if (pv) pv.textContent = sortSel.selectedOptions[0].text;   // the custom list shows the sort read from the URL
+    const cmp = {
+      recent: (a, b) => a.dataset.n - b.dataset.n,
+      'year-desc': (a, b) => b.dataset.year - a.dataset.year || a.dataset.n - b.dataset.n,
+      'year-asc': (a, b) => (a.dataset.year || 9999) - (b.dataset.year || 9999) || a.dataset.n - b.dataset.n,
+      make: (a, b) => a.dataset.make.localeCompare(b.dataset.make) || a.dataset.year - b.dataset.year
+    };
+    const apply = (push = true) => {
+      const words = qIn.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = cards.filter(c => words.every(w => c.dataset.q.includes(w))).sort(cmp[sortSel.value] || cmp.recent);
+      hit.forEach(c => grid.append(c));
+      cards.forEach(c => { c.hidden = true; });
+      hit.slice(0, limit).forEach(c => { c.hidden = false; });
+      shownN.textContent = hit.length;
+      more.hidden = hit.length <= limit;
+      if (!more.hidden) more.textContent = `Show more (${hit.length - limit} left)`;
+      empty.hidden = hit.length > 0;
+      live.textContent = `${hit.length} vehicles`;
+      if (push) {
+        const p = new URLSearchParams();
+        if (qIn.value.trim()) p.set('q', qIn.value.trim());
+        if (sortSel.value !== 'recent') p.set('sort', sortSel.value);
+        history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
+      }
+    };
+    qIn.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { limit = STEP; apply(); }, 150); });
+    sortSel.addEventListener('change', () => { limit = STEP; apply(); });
+    more.addEventListener('click', () => {
+      const first = cards.filter(c => c.hidden === false).length;
+      limit += STEP; apply(false);
+      const next = $$('[data-card]:not([hidden])', grid)[first];
+      next?.querySelector('a')?.focus({ preventScroll: true });
+    });
+    $('[data-sold-clear]', sold)?.addEventListener('click', () => { qIn.value = ''; limit = STEP; apply(); qIn.focus(); });
+    apply(false);
+  }
   /* ---- Finance in the record card: to the lenders, clear of the header (Lenis' own anchor handling stopped ~490px short here) ---- */
   $$('a[href="#finance"]').forEach(a => a.addEventListener('click', e => {
     const t = $('#finance'); if (!t) return;

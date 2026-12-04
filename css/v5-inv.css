@@ -676,3 +676,122 @@
   .vdp__cols>.rec .rec__facts dt{font-size:15px}
   .vdp__cols>.rec .rec__facts dd{font-size:16px;line-height:1.4}
 }
+
+/* =====================================================================================================
+   v5 · SELL YOUR CAR + FINANCING pages (4 Dec 2026). Same head as the SRP, same fields as the VDP forms.
+   Tokens only — no new colour, radius or face.
+   ===================================================================================================== */
+.pg .srp__head{padding-bottom:var(--s5)}
+
+/* --- Sell: steps on the left (sticky), the form on the right --- */
+.sl{display:grid;grid-template-columns:var(--side,22rem) minmax(0,1fr);gap:var(--s5) clamp(40px,4.4vw,80px);padding:var(--s5) var(--pad) var(--sec);border-top:1px solid var(--ink)}
+.sl__aside{position:sticky;top:calc(var(--hd) + var(--s4));align-self:start;display:grid;gap:var(--s4)}
+.sl__k{color:var(--ink-2)}
+.sl__steps{list-style:none;margin:calc(var(--s3) * -1) 0 0;padding:0;border-top:1px solid var(--rule)}
+.sl__steps li{display:grid;grid-template-columns:3.2em 1fr;column-gap:var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--rule)}
+.sl__n{grid-row:1 / span 2;font:600 22px/1.1 var(--disp);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sl__v{font:600 17px/1.3 var(--disp)}
+.sl__d{font-size:15px;line-height:1.45;color:var(--ink-2)}
+.sl__talk{display:grid;gap:4px}
+.sl__talk .mono{color:var(--ink-2)}
+.sl__tel{font:600 calc(clamp(24px,1.9vw,30px) * .9)/1.15 var(--disp);justify-self:start;padding-block:8px;border-bottom:1px solid transparent;transition:border-color .2s}
+.sl__mail{justify-self:start;color:var(--ink-2);padding-block:10px;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.sl__tel:hover,.sl__mail:hover{border-bottom-color:currentColor;color:var(--ink)}
+
+.sl__main{min-width:0;max-width:52rem}
+.sl__form{display:grid;gap:var(--s5)}
+.sl__note{margin:0 0 calc(var(--s3) * -1);font-size:15px;color:var(--ink-2)}
+.req{color:var(--ink);margin-left:2px}
+.sl__g{border:0;margin:0;padding:0;min-width:0}
+.sl__lg{display:flex;align-items:baseline;gap:14px;width:100%;padding:0 0 var(--s2);margin-bottom:var(--s3);border-bottom:1px solid var(--ink);font:600 calc(clamp(24px,2vw,32px) * .9)/1.1 var(--disp)}
+.sl__lg span{font:600 14px/1 var(--mono);letter-spacing:.08em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sl__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.sl__pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--s2)}
+.fld--wide{grid-column:1 / -1}
+.fld--area textarea{min-height:120px}
+/* Transmission: two buttons, not a native dropdown */
+.fld--seg{margin:0;min-width:0}
+.fld--seg legend{float:left;width:100%;margin-bottom:8px;padding:0}
+.seg2{clear:both;display:flex;gap:var(--s1);flex-wrap:wrap}
+.seg2 label{position:relative;cursor:pointer}
+.seg2 input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg2 span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--rule);font:500 16px/1 var(--text);color:var(--ink);transition:border-color .15s,background-color .15s,color .15s}
+.seg2 label:hover span{border-color:var(--ink)}
+.seg2 input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seg2 input:focus-visible + span{outline:2px solid var(--ink);outline-offset:3px}
+/* photographs */
+.drop{display:grid;gap:var(--s2)}
+.drop__zone{display:grid;justify-items:center;gap:6px;padding:var(--s5) var(--s3);background:#fff;border:1px dashed var(--ink-2);text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
+.drop__zone:hover,.drop.is-over .drop__zone{border-color:var(--ink);border-style:solid;background:var(--paper)}
+.drop__ic{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.4}
+.drop__t{font:500 17px/1.4 var(--text)}
+.drop__t u{text-underline-offset:3px}
+.drop__s{font-size:15px;color:var(--ink-2)}
+.drop__in{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop__in:focus-visible + .drop__note,.drop:focus-within .drop__zone{outline:2px solid var(--ink);outline-offset:3px}
+.drop__note{margin:0;font-size:15px;color:var(--ink-2)}
+.drop__note:empty{display:none}
+.drop__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s1)}
+.drop__list:empty{display:none}
+.drop__list li{position:relative;aspect-ratio:4/3;background:var(--paper-2);overflow:hidden}
+.drop__list img{width:100%;height:100%;object-fit:cover;display:block}
+.drop__x{position:absolute;top:4px;right:4px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(16,19,22,.72);color:#fff;cursor:pointer}
+.drop__x .ic{width:14px;height:14px}
+.drop__x:hover{background:var(--ink)}
+.sl__done{margin-top:0}
+
+/* --- Financing: the photograph beside the two lenders, then three ways on --- */
+.fp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,96px);padding:var(--s5) var(--pad) var(--s6);border-top:1px solid var(--ink);align-items:start}
+.fp__ph{margin:0;position:sticky;top:calc(var(--hd) + var(--s4));aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.fp__ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block}
+.fp__list{list-style:none;margin:0;padding:0}
+.fp__row{display:grid;gap:var(--s2);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.fp__row:first-child{padding-top:0}
+.fp__k{color:var(--ink-2)}
+.fp__h{font:600 calc(clamp(30px,2.8vw,44px) * .9)/1.05 var(--disp);letter-spacing:-.01em}
+.fp__p{max-width:44ch;color:var(--ink-2);font-size:var(--t-body);line-height:1.6}
+.fp__go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s1)}
+.fp__go .btn{min-height:56px;padding:0 28px;border-radius:4px}
+.fp__dom{color:var(--ink-2);text-transform:none;letter-spacing:.02em}
+.fp__next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);padding:0 var(--pad) var(--sec)}
+.fp__card{display:grid;gap:var(--s1);padding:var(--s4) var(--s3);border:1px solid var(--rule);background:#fff;transition:border-color .2s}
+.fp__card .mono{color:var(--ink-2)}
+.fp__ct{display:flex;align-items:center;gap:10px;font:600 calc(clamp(22px,1.8vw,28px) * .9)/1.2 var(--disp)}
+.fp__ct .ic{transition:transform .35s var(--ease)}
+.fp__card:hover{border-color:var(--ink)}
+.fp__card:hover .ic{transform:translateX(5px)}
+
+@media (max-width:1180px){
+  .sl{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}
+  .fp__next{grid-template-columns:1fr}
+}
+@media (max-width:899px){
+  .sl{grid-template-columns:minmax(0,1fr);padding-top:var(--s4);gap:var(--s5)}
+  .sl__aside{position:static}
+  .sl__f{grid-template-columns:minmax(0,1fr)}
+  .drop__list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .inq__act .btn{width:100%}
+  .fp{grid-template-columns:minmax(0,1fr);gap:var(--s4);padding-top:var(--s4)}
+  .fp__ph{position:relative;top:auto;aspect-ratio:3/2}
+}
+@media (prefers-reduced-motion:reduce){ .fp__ct .ic,.fp__card{transition:none} }
+
+/* --- v5 · Sold inventory: the SRP's cards, full width, a search and a sort above them --- */
+.srp--sold .srp__lead a{color:var(--ink);border-bottom:1px solid var(--ink);white-space:nowrap}
+.sold{border-top:1px solid var(--ink);padding-top:var(--s4)}
+.sold__bar{gap:var(--s3)}
+.sold__q{flex:1 1 auto;max-width:420px}
+.sold__bar .srp__shown{margin:0 auto 0 0}
+.sold__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sold__grid .car__n{font-size:clamp(20px,1.45vw,24px)}
+.sold__more{display:flex;justify-content:center;margin-top:var(--s6)}
+.sold__more .btn{min-height:56px;padding:0 32px;border-radius:4px}
+.sold__empty{display:grid;justify-items:start;gap:var(--s3);padding:var(--s5) 0}
+.sold__empty[hidden],.sold__more [hidden]{display:none}
+@media (max-width:1279px){ .sold__grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:1023px){ .sold__grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:899px){
+  .sold__bar{flex-wrap:wrap}
+  .sold__q{flex:1 1 100%;max-width:none}
+}
+@media (max-width:599px){ .sold__grid{grid-template-columns:minmax(0,1fr);gap:var(--s5)} }

@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- v5 · Sell your car — our sell form with the client's own required fields -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell your car — Tucson Classic Motor Co.</title>
+<meta name="description" content="Sell your classic vehicle, motorcycle or late model special interest to Tucson Classic Motor Co., 2540 E. Grant Rd., Tucson.">
+<link rel="icon" type="image/svg+xml" href="assets/img/emblem-ink.svg">
+
+<link rel="stylesheet" href="css/fonts-v5.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/v5.css">
+<link rel="stylesheet" href="css/v5-inv.css">
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hd" data-hd>
+  <a class="hd__mark" href="index_v5.html" aria-label="Tucson Classic Motor Co., home">
+    <img class="hd__logo" src="assets/img/emblem-white.svg" alt="" width="256" height="209">
+    <img class="hd__word" src="assets/img/wordmark-ink.svg" alt="" width="334" height="128">
+  </a>
+  <nav class="hd__nav" aria-label="Primary">
+    <a href="index_v5.html">Home</a><a href="inventory_v5.html">Current Inventory</a><a href="sold_v5.html">Sold Inventory</a><a href="financing_v5.html">Financing</a>
+  </nav>
+  <a class="hd__tel" href="tel:+15203509332" aria-label="Call 520-350-9332"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 2.2 4 1.8 2.2 3.6c0 5.6 4.6 10.2 10.2 10.2l1.8-1.8-.4-1.6-2.8-1-1.3 1.3a7 7 0 0 1-3.5-3.5L7.5 5.9z"/></svg><span class="hd__tn">520-350-9332</span></a>
+  <a class="hd__sell" href="sell_v5.html" aria-current="page">Sell Your Vehicle</a>
+  <span class="hd__prog" aria-hidden="true" data-hd-prog></span>
+  <button class="hd__menu" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu">Menu</button>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+  <div class="menu__top"><span class="mono">Tucson Classic Motor Co.</span><button type="button" class="hd__menu is-close" data-menu-close>Close</button></div>
+  <nav class="menu__nav" aria-label="Menu">
+    <a href="index_v5.html">Home</a>
+    <a href="inventory_v5.html">Current Inventory</a>
+    <a href="sold_v5.html">Sold Inventory</a>
+    <a href="financing_v5.html">Financing</a>
+    <a href="sell_v5.html">Sell Your Vehicle</a>
+  </nav>
+  <p class="menu__foot"><a href="tel:+15203509332">520-350-9332</a><br>2540 E. Grant Rd., Tucson<br>By appointment</p>
+</dialog>
+
+<main id="main" class="pg">
+  <!-- SELL YOUR CAR — the All Auto Network sell form (as on our other dealer builds: the car, its price, its photographs, then the person),
+       with the client's own required fields kept (phone, email, asking price, up to ten photographs — his live form). Mock-up: Send opens the
+       visitor's email app with every answer written out; photographs are attached there. Production: the dealership's form endpoint. -->
+  <section class="srp__head" aria-labelledby="sl-h">
+    <p class="mono srp__crumb"><a href="index_v5.html">Home</a><span aria-hidden="true">/</span>Sell your vehicle</p>
+    <div class="srp__title"><h1 class="disp srp__h" id="sl-h">Sell us your car.</h1></div>
+    <p class="srp__lead">We’re always looking to purchase classic vehicles, motorcycles, and late model special interests.</p>
+  </section>
+
+  <div class="sl">
+    <aside class="sl__aside" aria-label="How it works">
+      <p class="mono sl__k">Three steps</p>
+      <ol class="sl__steps">
+        <li><span class="sl__n">01</span><span class="sl__v">Your car</span><span class="sl__d">Year, make and model, with a brief description.</span></li>
+        <li><span class="sl__n">02</span><span class="sl__v">Your price</span><span class="sl__d">Tell us what you are asking for it.</span></li>
+        <li><span class="sl__n">03</span><span class="sl__v">Photographs</span><span class="sl__d">Add up to ten images to the form.</span></li>
+      </ol>
+      <div class="sl__talk">
+        <span class="mono">Prefer to talk?</span>
+        <a class="sl__tel" href="tel:+15203509332">520-350-9332</a>
+        <a class="sl__mail" href="mailto:Info@TucsonClassics.com">Info@TucsonClassics.com</a>
+      </div>
+    </aside>
+
+    <div class="sl__main">
+      <form class="sl__form" data-mail-form data-mail-all data-subject="Sell my vehicle" action="mailto:Info@TucsonClassics.com" method="post" enctype="multipart/form-data">
+        <p class="sl__note">Fields marked <span class="req">*</span> are required.</p>
+
+        <fieldset class="sl__g">
+          <legend class="sl__lg"><span>01</span>Your car</legend>
+          <div class="sl__f">
+            <label class="fld"><span class="mono">Year <span class="req" aria-hidden="true">*</span></span><input name="year" type="text" required inputmode="numeric" maxlength="4" autocomplete="off"></label>
+            <label class="fld"><span class="mono">Make <span class="req" aria-hidden="true">*</span></span><input name="make" type="text" required></label>
+            <label class="fld"><span class="mono">Model <span class="req" aria-hidden="true">*</span></span><input name="model" type="text" required></label>
+            <label class="fld"><span class="mono">Trim</span><input name="trim" type="text"></label>
+            <label class="fld"><span class="mono">Mileage</span><input name="mileage" type="text" inputmode="numeric"></label>
+            <label class="fld"><span class="mono">VIN</span><input name="vin" type="text" autocomplete="off" spellcheck="false"></label>
+            <label class="fld"><span class="mono">Exterior color</span><input name="exterior_color" type="text"></label>
+            <label class="fld"><span class="mono">Interior color</span><input name="interior_color" type="text"></label>
+            <label class="fld"><span class="mono">Cylinders</span><input name="cylinders" type="text" inputmode="numeric"></label>
+            <label class="fld"><span class="mono">Engine size (liters)</span><input name="liters" type="text" inputmode="decimal"></label>
+            <fieldset class="fld fld--wide fld--seg"><legend class="mono">Transmission</legend>
+              <div class="seg2"><label><input type="radio" name="transmission" value="Manual"><span>Manual</span></label><label><input type="radio" name="transmission" value="Automatic"><span>Automatic</span></label></div>
+            </fieldset>
+            <label class="fld fld--wide fld--area"><span class="mono">Brief description</span><textarea name="description" rows="4" placeholder="History, condition, work done, anything we should know"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="sl__g">
+          <legend class="sl__lg"><span>02</span>Your price</legend>
+          <div class="sl__f">
+            <label class="fld"><span class="mono">Asking price <span class="req" aria-hidden="true">*</span></span><input name="asking_price" type="text" required inputmode="decimal" placeholder="$"></label>
+            <span class="sl__gap" aria-hidden="true"></span>
+            <label class="fld"><span class="mono">Lien holder</span><input name="lien_holder" type="text"></label>
+            <label class="fld"><span class="mono">Estimated payoff</span><input name="estimated_payoff" type="text" inputmode="decimal" placeholder="$"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="sl__g">
+          <legend class="sl__lg"><span>03</span>Photographs</legend>
+          <div class="drop" data-drop data-drop-max="10">
+            <label class="drop__zone" for="sl-photos">
+              <svg class="drop__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
+              <span class="drop__t">Drop photographs here, or <u>choose files</u></span>
+              <span class="drop__s">Up to 10 · jpg, png, heic, webp</span>
+            </label>
+            <input class="drop__in" id="sl-photos" name="photos" type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" multiple>
+            <p class="drop__note" data-drop-note aria-live="polite"></p>
+            <ul class="drop__list" data-drop-list></ul>
+          </div>
+        </fieldset>
+
+        <fieldset class="sl__g">
+          <legend class="sl__lg"><span>04</span>About you</legend>
+          <div class="sl__f">
+            <label class="fld"><span class="mono">First name <span class="req" aria-hidden="true">*</span></span><input name="first" type="text" required autocomplete="given-name"></label>
+            <label class="fld"><span class="mono">Last name <span class="req" aria-hidden="true">*</span></span><input name="last" type="text" required autocomplete="family-name"></label>
+            <label class="fld"><span class="mono">Phone <span class="req" aria-hidden="true">*</span></span><input name="phone" type="tel" required autocomplete="tel"></label>
+            <label class="fld"><span class="mono">Email <span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required autocomplete="email"></label>
+            <label class="fld fld--wide"><span class="mono">Address</span><input name="address" type="text" autocomplete="street-address"></label>
+            <label class="fld"><span class="mono">City</span><input name="city" type="text" autocomplete="address-level2"></label>
+            <div class="sl__pair"><label class="fld"><span class="mono">State</span><input name="state" type="text" autocomplete="address-level1" maxlength="2"></label><label class="fld"><span class="mono">ZIP</span><input name="zip" type="text" autocomplete="postal-code" inputmode="numeric"></label></div>
+          </div>
+        </fieldset>
+
+        <label class="inq__ok"><input type="checkbox" name="consent" required><span>You agree to be contacted by phone, text or email about your vehicle.</span></label>
+        <div class="inq__act">
+          <button type="submit" class="btn btn--act">Send to Tucson Classic <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></button>
+        </div>
+      </form>
+      <div class="inq__done sl__done" data-mail-done hidden>
+        <p class="inq__done-h">Thank you.</p>
+        <p>Your details are ready in your email app. Attach your photographs there and send — we will be in touch. Or call <a href="tel:+15203509332">520-350-9332</a>.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="ft-wrap">
+<div class="ft">
+  <div class="ft__cols">
+    <div><p class="mono">Cars</p><a href="inventory_v5.html">Current Inventory</a><a href="sold_v5.html">Sold Inventory</a><a href="financing_v5.html">Financing</a></div>
+    <div><p class="mono">Sellers</p><a href="sell_v5.html">Sell Your Vehicle</a><a href="tel:+15203509332">520-350-9332</a></div>
+    <div><p class="mono">Visit</p><span>2540 E. Grant Rd.</span><span>Tucson, AZ 85716</span><span>By appointment</span></div>
+    <div><p class="mono">Write</p><a href="mailto:Info@TucsonClassics.com">Info@TucsonClassics.com</a></div>
+  </div>
+  <p class="ft__word" aria-hidden="true">Tucson Classic</p>
+  <div class="ft__legal"><span>© Tucson Classic Motor Co.</span><a class="ft__pw" href="https://www.allautonetwork.com/" target="_blank" rel="noopener">Powered by <b>All Auto Network</b></a></div>
+</div>
+</footer>
+
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/v5-inv.js" defer></script>
+</body>
+</html>
