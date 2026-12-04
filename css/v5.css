@@ -386,10 +386,9 @@ main{position:relative}
   /* v5: the frame crops from the sky here, so the sign sits right under the bar; the emblem stays inside the bar and off the sign */
   .hd__mark .hd__logo{height:54px;margin-top:-30px}
   .hd.is-over .hd__mark .hd__logo{transform:none}
-  .cover__h{grid-column:1;grid-row:1}
-  .cover__t{grid-column:1;grid-row:2}
-  .cover__p{grid-column:2;grid-row:1 / span 2;margin:0 0 var(--s3)}
-  .cover__go{grid-column:1 / -1;grid-row:3;margin-top:var(--s3)}
+  .cover__main{grid-column:1;grid-row:1}
+  .cover__p{grid-column:2;grid-row:1;margin:0 0 var(--s3)}
+  .cover__go{margin-top:var(--s4)}
 }
 
 /* ---------- tablet + mobile ---------- */
@@ -414,9 +413,8 @@ main{position:relative}
   .cover__ph img{object-position:0% 50%}   /* anchored left: the sign and the front of the car */
   .cover__shade{background:linear-gradient(180deg,rgba(8,10,12,.62) 0%,rgba(8,10,12,0) 16%),linear-gradient(0deg,var(--night) 0%,rgba(8,10,12,.86) 34%,rgba(8,10,12,.5) 52%,rgba(8,10,12,0) 68%)}
   .cover__copy{display:contents}
-  .cover__lead,.cover__go{grid-area:1 / 1;align-self:end;margin:0 var(--pad);z-index:1}
-  .cover__go{margin-bottom:var(--s4)}
-  .cover__lead{margin-bottom:calc(var(--s4) + 128px + var(--s3))}   /* the two stacked buttons: 2 × 56 + 16 */
+  .cover__main{grid-area:1 / 1;align-self:end;margin:0 var(--pad) var(--s4);z-index:1}
+  .cover__go{margin-top:var(--s3)}
   .cover__p{grid-area:2 / 1;margin:0;padding:var(--s3) var(--pad) var(--s5);background:var(--night)}
   .hd__mark .hd__logo{height:88px;margin-top:-25px}   /* phone, before scroll: the emblem larger, hanging below the bar as on desktop (Alex); the sign sits well below it */
   .hd.is-over .hd__mark .hd__logo{transform:none}
@@ -670,3 +668,21 @@ main{position:relative}
 .ft__lg a{padding-block:12px;color:var(--ink-2);transition:color .2s}
 .ft__lg a:hover{color:var(--ink)}
 @media (max-width:899px){.ft__legal{flex-wrap:wrap}.ft__lg{order:3;width:100%}}
+
+/* v5 · 4 Dec (Kirsten: "his live site looks better"): on desktop the hero follows his live slider's proportion (~1.5:1)
+   instead of the screen's, so nearly his whole 4:3 frame shows and the car sits clear of the header. The title, the two lines
+   and the buttons sit on the photo at the bottom of the first screen; the slide's paragraph follows on night right under
+   the photo (as on phones), so the copy never covers the sign. The hero is not held any more (no sticky, no pin). */
+@media (min-width:1181px){
+  .cover{--hh:clamp(100svh, 66.67vw, 130svh);position:relative;height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--hh) auto}
+  .cover__ph,.cover__shade{position:relative;inset:auto;grid-area:1 / 1;height:var(--hh)}
+  .cover__shade{background:
+    linear-gradient(180deg,rgba(8,10,12,.8) 0%,rgba(8,10,12,.55) 7%,rgba(8,10,12,0) 15%),
+    radial-gradient(ellipse 66% 62% at 14% 100%,rgba(8,10,12,.9) 0%,rgba(8,10,12,.8) 48%,rgba(8,10,12,0) 100%),
+    linear-gradient(0deg,var(--night) 0%,rgba(14,17,20,.82) 7%,rgba(14,17,20,.4) 20%,rgba(8,10,12,0) 38%)}   /* the photo melts into the night band under it */
+  .cover__copy{display:contents}
+  .cover__main{grid-area:1 / 1;align-self:end;z-index:1;max-width:min(900px,calc(100% - 2*var(--pad)));
+    margin:0 var(--pad) calc(var(--hh) - 100svh + clamp(36px,6svh,88px))}   /* the block ends at the bottom of the first screen, wherever the photo ends */
+  .cover__go{margin-top:var(--s4)}
+  .cover__p{grid-area:2 / 1;margin:var(--s4) var(--pad) var(--s6);max-width:min(62ch,640px)}
+}

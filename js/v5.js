@@ -80,13 +80,12 @@
     });
     gsap.matchMedia().add('(min-width: 900px)', () => {
       const cover = $('[data-cover]');
-      cover.classList.add('is-pinned');                                   // the pin replaces the CSS sticky
       const undo = [
-        pinx(cover, { len: 1.1, lines: $$('[data-hline]'), rest: $$('.cover__t, .cover__p, .cover__go'), media: [],   /* the hero photograph never shrinks */ dimHost: $('[data-cover-ph]'), dim: .6 }),
+        // v5 (4 Dec): the hero shows his whole frame and runs taller than the screen, so it is no longer held
         pinx($('.about'), { len: 1.1, words: $$('.about [data-split] .w'), rest: $$('.about__lead, .about__p, .about__c .plate'), media: [$('.about__ph')], dimHost: $('.about__ph'), dim: .35 }),
         pinx($('.sell'), { len: 1.2, words: $$('.sell [data-split] .w'), rest: $$('.sell__body > *'), media: [$('.sell__ph')], dimHost: $('.sell__ph'), dim: .45, extra: tl => steps(tl, .03, .38) }),
       ];
-      return () => { cover.classList.remove('is-pinned'); undo.forEach(f => f && f()); };
+      return () => { undo.forEach(f => f && f()); };
     });
 
     // 2 · Lists arrive as lists
@@ -209,7 +208,7 @@
     if (!hd) return;
     const y = lenis ? lenis.scroll : scrollY;
     const cover = document.querySelector('[data-cover]');
-    const over = cover && y < cover.offsetHeight - 90;
+    const over = cover && y < Math.min(cover.offsetHeight - 90, 120);   // v5: the hero now scrolls (no hold), so the bar turns solid as soon as the page moves — the emblem never sits over the title
     hd.classList.toggle('is-over', !!over);
     hd.classList.toggle('is-scrolled', !over && y > 8);
     if (hdProg) { const max = document.documentElement.scrollHeight - innerHeight; hdProg.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`; }
