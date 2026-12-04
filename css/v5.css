@@ -665,3 +665,8 @@ main{position:relative}
 /* 25 Oct · phones: with the lettering in the header (24 Oct) the bar ran 22px past 390 and cut "Menu" off */
 @media (max-width:899px){.hd{gap:12px}}
 @media (max-width:429px){.hd__tel{display:none}.hd__sell{margin-left:auto}}   /* the number stays in the menu */
+/* v5 · legal links in the footer's bottom row (as on our other AAN builds) */
+.ft__lg{display:flex;flex-wrap:wrap;gap:4px var(--s3);margin-block:-12px}   /* 44px targets, on the row's baseline */
+.ft__lg a{padding-block:12px;color:var(--ink-2);transition:color .2s}
+.ft__lg a:hover{color:var(--ink)}
+@media (max-width:899px){.ft__legal{flex-wrap:wrap}.ft__lg{order:3;width:100%}}
