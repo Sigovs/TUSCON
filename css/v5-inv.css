@@ -627,7 +627,7 @@
 .acc--visit summary:hover .acc__i{background:var(--act-hover);border-color:var(--act-hover)}
 .acc--visit[open] .acc__i{background:var(--ink);border-color:var(--ink)}
 .acc--visit .acc__b{margin:0;padding:var(--s1) 20px var(--s4)}
-@media (max-width:899px){.acc--visit summary{padding:14px}.acc__ic{display:none}.acc__s{font-size:14px}}
+@media (max-width:899px){.acc--visit summary{padding:14px;grid-template-columns:minmax(0,1fr) auto}.acc__ic{display:none}.acc__s{font-size:14px}}   /* the icon is hidden here: two columns, or the + falls outside the box */
 
 /* VDP thumbnail strip, larger and fewer (Alex, 25 Oct): video first and singled out, then photos, the last one "+N" */
 .vthumbs{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}

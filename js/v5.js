@@ -114,7 +114,7 @@
         scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'top 20%', scrub: .4 } });
     }));
     // phone: the photo opens its section, so it rises inside its own frame (no gap above it)
-    rmm.add('(max-width: 899px)', () => $$('figure[data-rise] img').forEach(img => {
+    rmm.add('(max-width: 899px)', () => $$('figure[data-rise]:not(.sell__ph):not(.about__ph) img').forEach(img => {
       gsap.fromTo(img, { yPercent: 14, scale: 1.18 }, { yPercent: 0, scale: 1.18, ease: 'none',
         scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'top 30%', scrub: .4 } });
     }));
