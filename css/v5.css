@@ -614,6 +614,7 @@ main{position:relative}
 .car__stamp{position:absolute;z-index:1;top:14px;left:14px;padding:7px 10px 6px;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transform:rotate(-4deg);transform-origin:0 0;box-shadow:0 2px 0 rgba(16,19,22,.12)}
 .car[data-status="sold"] .car__stamp{background:var(--ink);color:var(--paper)}
 .car[data-status="sold"] .car__img img{filter:grayscale(1) contrast(.95)}
+.car[data-status="sold"] .car__a:hover .car__img img,.car[data-status="sold"] .car__a:focus-within .car__img img{filter:grayscale(0) contrast(1.02)}   /* v5 (Alex): the colour comes back under the pointer and on keyboard focus */
 .car[data-status="sold"] .car__price{text-decoration:line-through;text-decoration-thickness:1px}
 
 /* 360: the turn as a reading - angle and a dial that slides under a fixed mark */
