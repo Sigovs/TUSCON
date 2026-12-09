@@ -189,3 +189,8 @@ Working copy of v4; v4 is frozen. `index_v5.html`, `inventory_v5.html`, `vehicle
 - **Comparison for the client:** https://sigovs.github.io/TUSCON/compare/home_v4-vs-v5_1440.jpg (v4 vs v5, 1440, framed, first-screen line).
 - **Waiting on Kirsten:** her reply to the hero note (sent from Alex: no zoom; his original is framed tight; only crops allowed; wider shots needed for more space; asked for his approval). Also asked (not Tucson): whether Cauley can go to Sergey; Lapin consignment quote answered (1 hour).
 - Developer package: release `handoff-2026-12-04` on Sigovs/TUSCON (zip re-uploaded after each change); rebuild with `python _tools/build_handoff.py`.
+
+## v5 — 9 Dec 2026: hero paragraph under the buttons; build review
+- **Hero (Alex, 9 Dec):** the slide paragraph sits directly under the two buttons, one block with them; no separate night band under the photo. 1181+: the photo runs on under the paragraph (title, lines and buttons did not move; at 1440×900 buttons end at y 846, paragraph 870–972, hero ends 1020). 900–1180: one column on the night panel. Phones: paragraph 32px under the buttons. CSS only, appended at the end of `css/v5.css` (and `css/site.css` in the handoff copy); no markup change. Hand-edited on the office Mac — port into `_tools` at home.
+- **AAN build review:** tucsonclassics.aandemo.com reviewed against the 4 Dec handoff; the list for Chris (restore / accept per carve-out C1–C26) is https://claude.ai/artifact/VMjQPgZndyeBKJFEpcxwF5. Still owed by us: a home map image with the pin drawn in.
+- Developer package with this change: asset `Tucson-Classic-Motor-Co_handoff_2026-12-09.zip` on release `handoff-2026-12-04` (the 4 Dec zip is kept as the baseline the build was made from).

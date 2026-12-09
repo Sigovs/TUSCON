@@ -686,3 +686,25 @@ main{position:relative}
   .cover__go{margin-top:var(--s4)}
   .cover__p{grid-area:2 / 1;margin:var(--s4) var(--pad) var(--s6);max-width:min(62ch,640px)}
 }
+
+/* v5 · 9 Dec (Alex): the slide's paragraph sits directly under the two buttons, one block with them — no separate
+   night band under the photo. Desktop: the photo runs on under the paragraph (the hero grows to hold it; the title,
+   lines and buttons stay where they were, ending at the bottom of the first screen). 900–1180 and phones: the same
+   order, the paragraph 24px under the buttons on the night the copy already sits on. */
+@media (min-width:1181px){
+  .cover{grid-template-rows:calc(100svh - clamp(36px,6svh,88px)) auto;min-height:var(--hh);align-content:start}
+  .cover__ph,.cover__shade{position:absolute;inset:0;height:auto;grid-area:auto}
+  .cover__shade{background:
+    linear-gradient(180deg,rgba(8,10,12,.8) 0%,rgba(8,10,12,.55) 7%,rgba(8,10,12,0) 15%),
+    radial-gradient(ellipse 70% 66% at 14% 100%,rgba(8,10,12,.92) 0%,rgba(8,10,12,.84) 50%,rgba(8,10,12,0) 100%),
+    linear-gradient(0deg,rgba(8,10,12,.78) 0%,rgba(8,10,12,.5) 14%,rgba(8,10,12,0) 40%)}
+  .cover__main{margin:0 var(--pad)}
+  .cover__p{position:relative;z-index:1;margin:var(--s3) var(--pad) var(--s5)}
+}
+@media (min-width:900px) and (max-width:1180px){
+  .cover__copy{grid-template-columns:minmax(0,1fr)}
+  .cover__p{grid-column:1;grid-row:2;margin:var(--s3) 0 0}
+}
+@media (max-width:899px){
+  .cover__p{padding-top:0}   /* 32px under the buttons (the block's own bottom margin), on the night the photo fades into */
+}
