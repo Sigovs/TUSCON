@@ -196,5 +196,5 @@ Working copy of v4; v4 is frozen. `index_v5.html`, `inventory_v5.html`, `vehicle
 - Developer package with this change: asset `Tucson-Classic-Motor-Co_handoff_2026-12-09.zip` on release `handoff-2026-12-04` (the 4 Dec zip is kept as the baseline the build was made from).
 
 ## 15 Dec 2026: font options for the client (preview, not decided)
-- The client asked for "something more prominent" in the fonts. `index_fonts.html` (and the other `*_fonts` pages) are noindex copies of the v5 pages plus `js/font-options.js`: a bar switches Current / Option A (Montserrat 800, larger) / Option B (Big Shoulders Display 800, capitals) / Option C (Rokkitt 800). `?font=B` opens on one option. Sizes are set by script for comparison only.
+- The client asked for "something more prominent" in the fonts. `index_fonts.html` (and the other `*_fonts` pages) are noindex copies of the v5 pages plus `js/font-options.js`: a bar switches Current / Option A (Montserrat 800, larger) / Option B (Big Shoulders Display 800, capitals) / Option C (Rokkitt 800). `?font=current`, `?font=A`, `?font=B`, `?font=C` open one option on its own, without the bar. Sizes are set by script for comparison only.
 - The v5 pages are unchanged. After the client chooses: write the chosen faces and sizes into the v5 CSS, self-host the font files, delete the `*_fonts` pages and the script.

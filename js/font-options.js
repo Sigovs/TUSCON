@@ -34,13 +34,18 @@
  window.typeOpts=O;
  /* the bar: Current / A / B / C; the choice follows the visitor from page to page (?font=B links to one option) */
  var N=[['0','Current'],['A','Option A'],['B','Option B'],['C','Option C']];
- function store(v){try{if(v===undefined)return localStorage.getItem('tcmFont');localStorage.setItem('tcmFont',v)}catch(e){}}
- var q=new URLSearchParams(location.search).get('font'),cur=(q&&O[q.toUpperCase()])?q.toUpperCase():(store()||'0');
+ function store(v){try{if(v===undefined)return sessionStorage.getItem('tcmFont');sessionStorage.setItem('tcmFont',v)}catch(e){}}
+ var q=(new URLSearchParams(location.search).get('font')||'').toUpperCase(),solo=/^(0|A|B|C|CURRENT)$/.test(q),cur=solo?(q==='CURRENT'?'0':q):(store()||'0');
+ /* ?font=current|A|B|C: one option on its own, no bar; the option travels in the links, so several tabs never mix */
+ try{if(solo)sessionStorage.setItem('tcmSolo','1');else solo=sessionStorage.getItem('tcmSolo')==='1'}catch(e){}
+ if(solo){var val=cur==='0'?'current':cur;
+  document.querySelectorAll('a[href*="_fonts"]').forEach(function(a){var m=a.getAttribute('href').match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);if(m)a.setAttribute('href',m[1]+(m[2]?m[2]+'&':'?')+'font='+val+(m[3]||''))});
+  document.querySelectorAll('form[action*="_fonts"]').forEach(function(x){var i=document.createElement('input');i.type='hidden';i.name='font';i.value=val;x.appendChild(i)})}
  var css=document.createElement('style');css.textContent='#typebar{position:fixed;z-index:99999;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:#101316;border:1px solid #4E545A;border-radius:8px;max-width:calc(100vw - 16px)}#typebar button{border:0;border-radius:5px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap;font:600 15px/1 Arial,sans-serif;background:transparent;color:#fff}#typebar button:hover{background:#2b3136}#typebar button[aria-pressed=true]{background:#fff;color:#101316}#typebar button:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(min-width:900px){#typebar{left:auto;right:24px;transform:none}}@media(max-width:599px){#typebar button{padding:0 10px;font-size:14px}}';document.head.appendChild(css);
  var b=document.createElement('div');b.id='typebar';b.setAttribute('role','group');b.setAttribute('aria-label','Font options');
  function go(v){cur=v;store(v);setType(v);[].forEach.call(b.children,function(x){x.setAttribute('aria-pressed',x.dataset.v===v)})}
  N.forEach(function(x){var t=document.createElement('button');t.type='button';t.dataset.v=x[0];t.textContent=x[1];t.setAttribute('aria-pressed',x[0]===cur);t.onclick=function(){go(x[0])};b.appendChild(t)});
- document.body.appendChild(b);
+ if(!solo)document.body.appendChild(b);
  addEventListener('load',function(){setTimeout(function(){go(cur)},300)});
  var rt,lw=innerWidth;addEventListener('resize',function(){if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(function(){go(cur)},200)});
 })();
